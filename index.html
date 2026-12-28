@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0b">
 <title>DARAM JUPJUP · 다랑이의 줍줍창고</title>
-<meta name="description" content="지그재그·토스·쿠팡 특가를 검색하는 다랑이의 줍줍창고">
+<meta name="description" content="토스쇼핑·쿠팡·지그재그·각종특가를 한눈에 보는 다랑이의 줍줍창고">
 <meta property="og:title" content="DARAM JUPJUP · 다랑이의 줍줍창고">
-<meta property="og:description" content="지그재그·토스·쿠팡 특가 링크 모음">
+<meta property="og:description" content="토스쇼핑·쿠팡·지그재그·각종특가 링크 모음">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html{scroll-behavior:smooth}
@@ -17,109 +17,182 @@ h1{font-size:30px;font-weight:800;letter-spacing:.14em;line-height:1.15}
 .sub{margin-top:8px;font-size:12px;color:#8a8a8a;letter-spacing:.08em}
 .notice{margin-top:22px;padding:12px 0;border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;font-size:11px;line-height:1.6;color:#a5a5a5}
 .search{position:sticky;top:0;background:#0b0b0b;padding:14px 0 10px;z-index:10}
-input{width:100%;background:transparent;border:0;border-bottom:1px solid #eee;color:#eee;font-size:16px;padding:10px 0;outline:0}
-input::placeholder{color:#666}
-h2{margin:34px 0 4px;padding-bottom:10px;border-bottom:1px solid #eee;font-size:13px;font-weight:700;letter-spacing:.12em}
-.row{display:grid;grid-template-columns:1fr auto;column-gap:14px;padding:15px 0;border-bottom:1px solid #222;color:inherit;text-decoration:none}
+.search-box{display:flex;align-items:center;gap:9px;border-bottom:1px solid #eee;padding:8px 0}
+.search-box svg{flex:0 0 auto;width:17px;height:17px;color:#eee}
+#q{flex:1 1 auto;width:100%;min-width:0;background:transparent;border:0;color:#eee;font-family:inherit;font-size:15px;padding:4px 0;outline:0}
+#q::placeholder{color:#666}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.list-title{margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid #eee;font-size:13px;font-weight:700;letter-spacing:.12em}
+.cat{border-bottom:1px solid #222}
+.cat-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;color:#eee;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.05em;padding:17px 2px;cursor:pointer;text-align:left}
+.cat-btn:hover{color:#fff}
+.cat-btn:focus-visible{outline:1px solid #eee;outline-offset:-1px}
+.cat.open .cat-btn{padding-bottom:12px}
+.chev{display:inline-block;font-size:19px;line-height:1;color:#9a9a9a;transition:transform .18s ease}
+.cat.open .chev{transform:rotate(90deg)}
+.cat-list{display:none;padding-bottom:6px}
+.cat.open .cat-list{display:block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:11px 2px;text-decoration:none;color:inherit}
+.row+.row{border-top:1px solid #1b1b1b}
 .row:hover,.row:focus-visible{background:#eee;color:#0b0b0b}
-.t{font-size:15px;font-weight:600}
-.m{grid-column:1;margin-top:4px;font-size:12px;color:#888}
-.r{grid-column:2;grid-row:1/span 2;align-self:center;text-align:right;font-size:12px;max-width:150px;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
-.r::after{content:"›";color:#777;font-size:16px;line-height:1;font-weight:400}
-.row:hover .r::after,.row:focus-visible .r::after{color:#0b0b0b}
-.none{display:none;padding:30px 0;color:#888;font-size:13px}
+.t{grid-column:1;grid-row:1;font-size:14.5px;font-weight:600;line-height:1.35}
+.t::before{content:"•";display:inline-block;margin-right:6px;color:#888}
+.m{grid-column:1;grid-row:2;margin-top:3px;font-size:12px;line-height:1.4;color:#888}
+.arrow{grid-column:2;grid-row:1/span 2;align-self:center;font-size:17px;line-height:1;color:#9a9a9a;white-space:nowrap}
+.row:hover .t::before,.row:focus-visible .t::before{color:#0b0b0b}
+.row:hover .m,.row:focus-visible .m{color:#333}
+.row:hover .arrow,.row:focus-visible .arrow{color:#0b0b0b}
+.none{display:none;padding:34px 0;color:#888;font-size:13px;line-height:1.6;text-align:center;border-bottom:1px solid #222}
 footer{margin-top:44px;font-size:11px;letter-spacing:.1em;color:#555}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>DARAM<br>JUPJUP</h1><p class="sub">다랑이의 줍줍창고 · @daram_jupjup</p></header>
+<header><h1>DARAM<br>JUPJUP</h1><p class="sub">다랑이의 줍줍창고</p></header>
 <p class="notice">지그재그 공유 리워드, 토스쇼핑 쉐어링크, 쿠팡 파트너스, 카카오톡 쇼핑 추천 리워드 활동으로, 구매 시 수수료를 지급받습니다.</p>
-<div class="search"><input id="q" type="search" placeholder="브랜드·상품 검색 (예: 니트, 토스, 아누아)" aria-label="검색" autocomplete="off"></div>
+<div class="search">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+<input id="q" type="search" placeholder="상품 및 브랜드 검색 (ex) 니트, 토스" aria-label="상품 및 브랜드 검색" autocomplete="off" spellcheck="false">
+</div>
+</div>
 <main>
-<section id="picks"><h2>오늘의 픽</h2>
-<a class="row" href="#zigzag" data-k="지그재그 제로스트릿 핸드메이드 머플러 하프 코트 르제로 하이넥 벨티드 하프 코트 2컬러 3컬러 70% 72% 199,000원 229,000원 쿠폰가 119,400원 137,400원 겨울 코트 보스 울트라 오픈 이어버드 1세대 케이스 증정 쿠폰가 199,200원 20% 쿠폰 신한카드 199,000원 무선이어폰 슬로우앤드 겨울세일 9,000원 균일특가 17종 최대 88% 30종 선착순 40% 쿠폰 겨울 잡화 퍼지스캔 제너럴아이디어 에잇세컨즈"><span class="t">지그재그</span><span class="m">제로스트릿 코트 119,400원~ · 보스 199,200원~</span><span class="r"></span></a>
-<a class="row" href="#toss" data-k="토스쇼핑 BEST 15종 특가 전체보기 토스"><span class="t">토스쇼핑</span><span class="m">BEST 15종 · 특가 전체 보기</span><span class="r"></span></a>
-<a class="row" href="#coupang" data-k="쿠팡 락타아제"><span class="t">쿠팡</span><span class="m">베스트내추럴스 락타아제</span><span class="r"></span></a>
-<a class="row" href="#kakao" data-k="동국제약 카카오 톡딜 초톡딜 15종 마데카크림"><span class="t">동국제약 카카오 톡딜</span><span class="m">초톡딜 13종 · ~12/28</span><span class="r"></span></a>
-<a class="row" href="https://m.anua.kr/jih/secret-list.html?cate_no=135#none" target="_blank" rel="noopener noreferrer" data-k="아누아 패밀리세일 입장코드 ANUA2026! ~12/31"><span class="t">아누아 패밀리세일</span><span class="m">입장코드 ANUA2026! · ~12/31</span><span class="r"></span></a>
+<h2 class="list-title">창고 리스트</h2>
+<section class="cat" id="toss">
+<button class="cat-btn" type="button" aria-expanded="false" aria-controls="toss-list"><span class="cat-name">토스쇼핑</span><span class="chev" aria-hidden="true">›</span></button>
+<div class="cat-list" id="toss-list">
+<a class="row" href="https://toss.shopping/_m/Jb1Hqs8o" target="_blank" rel="noopener noreferrer" data-k="서귀포 조생 감귤 최고15Brix 10kg 토스 BEST 토스쇼핑"><span class="t">서귀포 조생 감귤 10kg</span><span class="m">최고15Brix · 12/27 토스 BEST</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/dNtL1J4p" target="_blank" rel="noopener noreferrer" data-k="맛팜 옛고을 찰순대 400g 내장 모둠 500g 토스 BEST 토스쇼핑"><span class="t">맛팜 옛고을 찰순대 400g + 내장 500g</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/3Xfkd7k4" target="_blank" rel="noopener noreferrer" data-k="제주 노지 감귤 최대16brix 10kg 토스 BEST 토스쇼핑"><span class="t">제주 노지 감귤 10kg</span><span class="m">최대16brix · 12/27 토스 BEST</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/NrCZiP0x" target="_blank" rel="noopener noreferrer" data-k="제주 타이벡 감귤 프리미엄 중소과 S 5kg 토스 BEST 토스쇼핑"><span class="t">제주 타이벡 감귤 중소과 5kg</span><span class="m">프리미엄 · 12/27 토스 BEST</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/ZvwIvdNd" target="_blank" rel="noopener noreferrer" data-k="맛꾼 구운란 대란 30구 토스 BEST 토스쇼핑"><span class="t">맛꾼 구운란 대란 30구</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/Tv6dJAzk" target="_blank" rel="noopener noreferrer" data-k="육개장 사발면 6개 김치 사발면 6개 12개 토스 BEST 토스쇼핑"><span class="t">육개장6+김치6 사발면 12개</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/jXNspUw5" target="_blank" rel="noopener noreferrer" data-k="프로프룻 햇 부사사과 3kg 토스 BEST 토스쇼핑"><span class="t">프로프룻 햇 부사사과 3kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/TKUxLmMB" target="_blank" rel="noopener noreferrer" data-k="베베앙 시그니처 물티슈 캡형 100매 10팩 토스 BEST 토스쇼핑"><span class="t">베베앙 시그니처 물티슈 100매 10팩</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/lEU9BW25" target="_blank" rel="noopener noreferrer" data-k="블루나 본 물티슈 퓨어 캡형 저자극 대용량 100매 10팩 토스 BEST 토스쇼핑"><span class="t">블루나 본 물티슈 100매 10팩</span><span class="m">저자극 대용량 · 12/27 토스 BEST</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/PJatwWLh" target="_blank" rel="noopener noreferrer" data-k="마음을파는청년 경북 부사사과 15brix 5kg 토스 BEST 토스쇼핑"><span class="t">마음을파는청년 경북 부사사과 5kg</span><span class="m">15brix · 12/27 토스 BEST</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/BG3FJvwb" target="_blank" rel="noopener noreferrer" data-k="국내산 골드키위 특대과 2kg 토스 BEST 토스쇼핑"><span class="t">국내산 골드키위 특대과 2kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/jVKUoa24" target="_blank" rel="noopener noreferrer" data-k="현대농산 국내산 찹쌀 5kg 토스 BEST 토스쇼핑"><span class="t">현대농산 국내산 찹쌀 5kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/3GDunkm5" target="_blank" rel="noopener noreferrer" data-k="프로프룻 햇 부사사과 5kg 최대 15brix 리뷰 5,774 앱에서 가격 확인 토스쇼핑 사과"><span class="t">프로프룻 햇 부사사과 5kg</span><span class="m">최대 15brix · 리뷰 5,774 · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/jFL16Bg6" target="_blank" rel="noopener noreferrer" data-k="미와진푸드 임성근 특갈비탕 800g 5개 리뷰 702 앱에서 가격 확인 토스쇼핑 갈비탕"><span class="t">미와진푸드 임성근 특갈비탕 800g 5개</span><span class="m">리뷰 702 · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/RziX6mgg" target="_blank" rel="noopener noreferrer" data-k="미미네 오리지널 국물떡볶이 570g 4봉 국물떡볶이 1위 리뷰 3,900 앱에서 가격 확인 토스쇼핑 떡볶이"><span class="t">미미네 오리지널 국물떡볶이 570g 4봉</span><span class="m">국물떡볶이 1위 · 리뷰 3,900 · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/zFyys13" target="_blank" rel="noopener noreferrer" data-k="꿀이구마 호박 찹쌀 약과 30g 30개 약과 1위 리뷰 24,525 앱에서 가격 확인 토스쇼핑"><span class="t">꿀이구마 호박 찹쌀 약과 30g×30개</span><span class="m">약과 1위 · 리뷰 24,525 · 앱에서 가격 확인</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/t9iTFX8e" target="_blank" rel="noopener noreferrer" data-k="토스 선착순·하루특가 전체 보기 하루특가·선착순 특가 모음  토스"><span class="t">토스 선착순·하루특가 전체 보기</span><span class="m">하루특가·선착순 특가 모음</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://toss.shopping/_m/RcqoIdyz" target="_blank" rel="noopener noreferrer" data-k="토스 뷰티 특가 전체 보기 뷰티 인기 상품 특가 모음  토스"><span class="t">토스 뷰티 특가 전체 보기</span><span class="m">뷰티 인기 상품 특가 모음</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
 </section>
-<section id="zigzag"><h2>지그재그</h2>
-<a class="row" href="https://s.zigzag.kr/abr/I3ZefyWI2P" target="_blank" rel="sponsored noopener noreferrer" data-k="제로스트릿 핸드메이드 머플러 하프 코트 2컬러 GRAY BLACK 70% 399,000원 199,000원 쿠폰가 119,400원 첫구매쿠폰 무료배송 S M 리뷰 5.0 겨울 코트 지그재그"><span class="t">제로스트릿 핸드메이드 머플러 하프 코트</span><span class="m">GRAY · BLACK 2컬러 · 쿠폰가 119,400원</span><span class="r">70%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/6KuUP91yjg" target="_blank" rel="sponsored noopener noreferrer" data-k="제로스트릿 르제로 하이넥 벨티드 하프 코트 3컬러 GRAY LIGHT GRAY BLACK 72% 499,000원 229,000원 쿠폰가 137,400원 첫구매쿠폰 무료배송 S M 리뷰 4.9 겨울 코트 지그재그"><span class="t">르제로 하이넥 벨티드 하프 코트</span><span class="m">GRAY · LIGHT GRAY · BLACK 3컬러 · 쿠폰가 137,400원</span><span class="r">72%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/ZyBCjetYEP" target="_blank" rel="sponsored noopener noreferrer" data-k="보스 울트라 오픈 이어버드 1세대 케이스 증정 BOSE 무선 블루투스 이어폰 쿠폰가 199,200원 20% 쿠폰 신한카드 199,000원 무료배송 지그재그"><span class="t">보스 울트라 오픈 이어버드 1세대</span><span class="m">케이스 증정 · 20% 쿠폰가 199,200원~</span><span class="r">199,200원~</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16666" target="_blank" rel="sponsored noopener noreferrer" data-k="슬로우앤드 겨울세일 9,000원 균일특가 17종 주얼리 최대 88% 겨울 니트 모음 30종 지그재그 MY ZIP"><span class="t">슬로우앤드 겨울세일</span><span class="m">9,000원 균일특가 17종 · 겨울 니트 모음 30종</span><span class="r">최대 88%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/rWOCQGI41X" target="_blank" rel="sponsored noopener noreferrer" data-k="지그재그 선착순 40% 쿠폰 홀리데이 잡화 페스티벌 이벤트 페이지"><span class="t">지그재그 선착순 40% 쿠폰</span><span class="m">홀리데이 잡화 페스티벌 이벤트 페이지</span><span class="r">선착순 40%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/dw3FWBpzDm" target="_blank" rel="sponsored noopener noreferrer" data-k="윈터 퍼 부츠 겨울 잡화 지그재그 2만원대 40% 쿠폰"><span class="t">윈터 퍼 부츠</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">2만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/N7k3QyMbI5" target="_blank" rel="sponsored noopener noreferrer" data-k="니트장갑 머플러 세트 겨울 잡화 지그재그 1만원대 40% 쿠폰"><span class="t">니트장갑 머플러 세트</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">1만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/StlKKqlVQB" target="_blank" rel="sponsored noopener noreferrer" data-k="폴스부띠끄 CLOSES 숄더백 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">폴스부띠끄 CLOSES 숄더백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">3만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/cbD0CpZaOY" target="_blank" rel="sponsored noopener noreferrer" data-k="MAVEN 크로스백 폴스부띠끄 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">MAVEN 크로스백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">3만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/kN8JVKJFFl" target="_blank" rel="sponsored noopener noreferrer" data-k="고세 프리쇼퍼백 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">고세 프리쇼퍼백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">3만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/skzAzl6VXj" target="_blank" rel="sponsored noopener noreferrer" data-k="르까레 메탈 시계 겨울 잡화 지그재그 2만원대 40% 쿠폰"><span class="t">르까레 메탈 시계</span><span class="m">40% 쿠폰 적용가 (소진 시 변동)</span><span class="r">2만원대</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16494" target="_blank" rel="sponsored noopener noreferrer" data-k="퍼지스캔 겨울 기본티·가방·패딩 특가 5,610원~ 30종 최대 88% 지그재그 MY ZIP"><span class="t">퍼지스캔</span><span class="m">겨울 기본티·가방·패딩 30종 · 5,610원~</span><span class="r">최대 88%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16513" target="_blank" rel="sponsored noopener noreferrer" data-k="제너럴아이디어 아우터 세일 9종 19,950원~ 무료배송 최대 86% 지그재그 MY ZIP"><span class="t">제너럴아이디어</span><span class="m">아우터 9종 · 19,950원~ · 무료배송</span><span class="r">최대 86%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16264" target="_blank" rel="sponsored noopener noreferrer" data-k="판도라 주얼리 38종 최대 65% 지그재그 직잭"><span class="t">판도라</span><span class="m">주얼리 38종</span><span class="r">최대 65%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16329" target="_blank" rel="sponsored noopener noreferrer" data-k="언유즈얼리 니트·가디건 13종 최대 74% 지그재그 직잭"><span class="t">언유즈얼리</span><span class="m">니트·가디건 13종</span><span class="r">최대 74%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16330" target="_blank" rel="sponsored noopener noreferrer" data-k="리얼코코 아우터·니트 20종 최대 89% 지그재그 직잭"><span class="t">리얼코코</span><span class="m">아우터·니트 20종</span><span class="r">최대 89%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16331" target="_blank" rel="sponsored noopener noreferrer" data-k="니어웨어 겨울 특가 20종 최대 84% 지그재그 직잭"><span class="t">니어웨어</span><span class="m">겨울 특가 20종</span><span class="r">최대 84%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16332" target="_blank" rel="sponsored noopener noreferrer" data-k="디어먼트 겨울 특가 20종 최대 90% 지그재그 직잭"><span class="t">디어먼트</span><span class="m">겨울 특가 20종</span><span class="r">최대 90%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16333" target="_blank" rel="sponsored noopener noreferrer" data-k="두마로 가방·잡화 20종 최대 79% 지그재그 직잭"><span class="t">두마로</span><span class="m">가방·잡화 20종</span><span class="r">최대 79%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16235" target="_blank" rel="sponsored noopener noreferrer" data-k="엘르주얼리 겨울 주얼리 10종 최대 87% 지그재그 직잭"><span class="t">엘르주얼리</span><span class="m">겨울 주얼리 10종</span><span class="r">최대 87%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16211" target="_blank" rel="sponsored noopener noreferrer" data-k="베이델리 겨울 특가 10종 최대 84% 지그재그 직잭"><span class="t">베이델리</span><span class="m">겨울 특가 10종</span><span class="r">최대 84%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16414" target="_blank" rel="sponsored noopener noreferrer" data-k="어텀(autumn) 시즌오프 특가 7,330원~ · 겨울 아우터·니트 모음 최대 82% 지그재그 직잭"><span class="t">어텀(autumn) 시즌오프 특가</span><span class="m">7,330원~ · 겨울 아우터·니트 모음</span><span class="r">최대 82%</span></a>
-<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16413" target="_blank" rel="sponsored noopener noreferrer" data-k="마리끌레르 겨울 머플러·장갑·비니 12,900원~ · 방한 잡화 특가 모음 최대 79% · 30종 지그재그 직잭"><span class="t">마리끌레르 겨울 머플러·장갑·비니</span><span class="m">12,900원~ · 방한 잡화 특가 모음</span><span class="r">최대 79% · 30종</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/ig8mfWbcbj" target="_blank" rel="sponsored noopener noreferrer" data-k="에잇세컨즈 후디드 패딩 점퍼 아이보리 79,900원 쿠폰가 25,410원 68% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 후디드 패딩 · 아이보리</span><span class="m">79,900원 → 쿠폰가 25,410원 · 무료배송</span><span class="r">68%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/4jtGRQOi0I" target="_blank" rel="sponsored noopener noreferrer" data-k="에잇세컨즈 후디드 패딩 점퍼 블랙 79,900원 쿠폰가 25,410원 68% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 후디드 패딩 · 블랙</span><span class="m">79,900원 → 쿠폰가 25,410원 · 무료배송</span><span class="r">68%</span></a>
-<a class="row" href="https://s.zigzag.kr/abr/TPmTF67BSq" target="_blank" rel="sponsored noopener noreferrer" data-k="에잇세컨즈 체크 패딩 베스트 바이올렛 쿠폰가 25,410원 61% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 체크 패딩 베스트</span><span class="m">쿠폰가 25,410원 · 무료배송</span><span class="r">61%</span></a>
+<section class="cat" id="coupang">
+<button class="cat-btn" type="button" aria-expanded="false" aria-controls="coupang-list"><span class="cat-name">쿠팡</span><span class="chev" aria-hidden="true">›</span></button>
+<div class="cat-list" id="coupang-list">
+<a class="row" href="https://link.coupang.com/a/jEMBIphukm" target="_blank" rel="noopener noreferrer" data-k="베스트내추럴스 락타아제 1정당 9,000 fcc alu · 180회분 유당분해효소 · 180정 쿠팡"><span class="t">베스트내추럴스 락타아제</span><span class="m">1정당 9,000 FCC ALU · 180회분 · 유당분해효소 · 180정</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
 </section>
-<section id="toss"><h2>토스쇼핑</h2>
-<a class="row" href="https://toss.shopping/_m/Jb1Hqs8o" target="_blank" rel="sponsored noopener noreferrer" data-k="서귀포 조생 감귤 최고15Brix 10kg 토스 BEST 토스쇼핑"><span class="t">서귀포 조생 감귤 10kg</span><span class="m">최고15Brix · 12/27 토스 BEST</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/dNtL1J4p" target="_blank" rel="sponsored noopener noreferrer" data-k="맛팜 옛고을 찰순대 400g 내장 모둠 500g 토스 BEST 토스쇼핑"><span class="t">맛팜 옛고을 찰순대 400g + 내장 500g</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/3Xfkd7k4" target="_blank" rel="sponsored noopener noreferrer" data-k="제주 노지 감귤 최대16brix 10kg 토스 BEST 토스쇼핑"><span class="t">제주 노지 감귤 10kg</span><span class="m">최대16brix · 12/27 토스 BEST</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/NrCZiP0x" target="_blank" rel="sponsored noopener noreferrer" data-k="제주 타이벡 감귤 프리미엄 중소과 S 5kg 토스 BEST 토스쇼핑"><span class="t">제주 타이벡 감귤 중소과 5kg</span><span class="m">프리미엄 · 12/27 토스 BEST</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/ZvwIvdNd" target="_blank" rel="sponsored noopener noreferrer" data-k="맛꾼 구운란 대란 30구 토스 BEST 토스쇼핑"><span class="t">맛꾼 구운란 대란 30구</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/Tv6dJAzk" target="_blank" rel="sponsored noopener noreferrer" data-k="육개장 사발면 6개 김치 사발면 6개 12개 토스 BEST 토스쇼핑"><span class="t">육개장6+김치6 사발면 12개</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/jXNspUw5" target="_blank" rel="sponsored noopener noreferrer" data-k="프로프룻 햇 부사사과 3kg 토스 BEST 토스쇼핑"><span class="t">프로프룻 햇 부사사과 3kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/TKUxLmMB" target="_blank" rel="sponsored noopener noreferrer" data-k="베베앙 시그니처 물티슈 캡형 100매 10팩 토스 BEST 토스쇼핑"><span class="t">베베앙 시그니처 물티슈 100매 10팩</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/lEU9BW25" target="_blank" rel="sponsored noopener noreferrer" data-k="블루나 본 물티슈 퓨어 캡형 저자극 대용량 100매 10팩 토스 BEST 토스쇼핑"><span class="t">블루나 본 물티슈 100매 10팩</span><span class="m">저자극 대용량 · 12/27 토스 BEST</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/PJatwWLh" target="_blank" rel="sponsored noopener noreferrer" data-k="마음을파는청년 경북 부사사과 15brix 5kg 토스 BEST 토스쇼핑"><span class="t">마음을파는청년 경북 부사사과 5kg</span><span class="m">15brix · 12/27 토스 BEST</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/BG3FJvwb" target="_blank" rel="sponsored noopener noreferrer" data-k="국내산 골드키위 특대과 2kg 토스 BEST 토스쇼핑"><span class="t">국내산 골드키위 특대과 2kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/jVKUoa24" target="_blank" rel="sponsored noopener noreferrer" data-k="현대농산 국내산 찹쌀 5kg 토스 BEST 토스쇼핑"><span class="t">현대농산 국내산 찹쌀 5kg</span><span class="m">12/27 토스 BEST · 앱에서 가격 확인</span><span class="r">BEST</span></a>
-<a class="row" href="https://toss.shopping/_m/3GDunkm5" target="_blank" rel="sponsored noopener noreferrer" data-k="프로프룻 햇 부사사과 5kg 최대 15brix 리뷰 5,774 앱에서 가격 확인 토스쇼핑 사과"><span class="t">프로프룻 햇 부사사과 5kg</span><span class="m">최대 15brix · 리뷰 5,774 · 앱에서 가격 확인</span><span class="r"></span></a>
-<a class="row" href="https://toss.shopping/_m/jFL16Bg6" target="_blank" rel="sponsored noopener noreferrer" data-k="미와진푸드 임성근 특갈비탕 800g 5개 리뷰 702 앱에서 가격 확인 토스쇼핑 갈비탕"><span class="t">미와진푸드 임성근 특갈비탕 800g 5개</span><span class="m">리뷰 702 · 앱에서 가격 확인</span><span class="r"></span></a>
-<a class="row" href="https://toss.shopping/_m/RziX6mgg" target="_blank" rel="sponsored noopener noreferrer" data-k="미미네 오리지널 국물떡볶이 570g 4봉 국물떡볶이 1위 리뷰 3,900 앱에서 가격 확인 토스쇼핑 떡볶이"><span class="t">미미네 오리지널 국물떡볶이 570g 4봉</span><span class="m">국물떡볶이 1위 · 리뷰 3,900 · 앱에서 가격 확인</span><span class="r"></span></a>
-<a class="row" href="https://toss.shopping/_m/zFyys13" target="_blank" rel="sponsored noopener noreferrer" data-k="꿀이구마 호박 찹쌀 약과 30g 30개 약과 1위 리뷰 24,525 앱에서 가격 확인 토스쇼핑"><span class="t">꿀이구마 호박 찹쌀 약과 30g×30개</span><span class="m">약과 1위 · 리뷰 24,525 · 앱에서 가격 확인</span><span class="r"></span></a>
-<a class="row" href="https://toss.shopping/_m/t9iTFX8e" target="_blank" rel="sponsored noopener noreferrer" data-k="토스 선착순·하루특가 전체 보기 하루특가·선착순 특가 모음  토스"><span class="t">토스 선착순·하루특가 전체 보기</span><span class="m">하루특가·선착순 특가 모음</span><span class="r"></span></a>
-<a class="row" href="https://toss.shopping/_m/RcqoIdyz" target="_blank" rel="sponsored noopener noreferrer" data-k="토스 뷰티 특가 전체 보기 뷰티 인기 상품 특가 모음  토스"><span class="t">토스 뷰티 특가 전체 보기</span><span class="m">뷰티 인기 상품 특가 모음</span><span class="r"></span></a>
+<section class="cat" id="zigzag">
+<button class="cat-btn" type="button" aria-expanded="false" aria-controls="zigzag-list"><span class="cat-name">지그재그</span><span class="chev" aria-hidden="true">›</span></button>
+<div class="cat-list" id="zigzag-list">
+<a class="row" href="https://s.zigzag.kr/abr/I3ZefyWI2P" target="_blank" rel="noopener noreferrer" data-k="제로스트릿 핸드메이드 머플러 하프 코트 2컬러 GRAY BLACK 70% 399,000원 199,000원 쿠폰가 119,400원 첫구매쿠폰 무료배송 S M 리뷰 5.0 겨울 코트 지그재그"><span class="t">제로스트릿 핸드메이드 머플러 하프 코트</span><span class="m">GRAY · BLACK 2컬러 · 쿠폰가 119,400원 · 70%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/6KuUP91yjg" target="_blank" rel="noopener noreferrer" data-k="제로스트릿 르제로 하이넥 벨티드 하프 코트 3컬러 GRAY LIGHT GRAY BLACK 72% 499,000원 229,000원 쿠폰가 137,400원 첫구매쿠폰 무료배송 S M 리뷰 4.9 겨울 코트 지그재그"><span class="t">르제로 하이넥 벨티드 하프 코트</span><span class="m">GRAY · LIGHT GRAY · BLACK 3컬러 · 쿠폰가 137,400원 · 72%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/ZyBCjetYEP" target="_blank" rel="noopener noreferrer" data-k="보스 울트라 오픈 이어버드 1세대 케이스 증정 BOSE 무선 블루투스 이어폰 쿠폰가 199,200원 20% 쿠폰 신한카드 199,000원 무료배송 지그재그"><span class="t">보스 울트라 오픈 이어버드 1세대</span><span class="m">케이스 증정 · 20% 쿠폰가 199,200원~</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16666" target="_blank" rel="noopener noreferrer" data-k="슬로우앤드 겨울세일 9,000원 균일특가 17종 주얼리 최대 88% 겨울 니트 모음 30종 지그재그 MY ZIP"><span class="t">슬로우앤드 겨울세일</span><span class="m">9,000원 균일특가 17종 · 겨울 니트 모음 30종 · 최대 88%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/rWOCQGI41X" target="_blank" rel="noopener noreferrer" data-k="지그재그 선착순 40% 쿠폰 홀리데이 잡화 페스티벌 이벤트 페이지"><span class="t">지그재그 선착순 40% 쿠폰</span><span class="m">홀리데이 잡화 페스티벌 이벤트 페이지 · 선착순 40%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/dw3FWBpzDm" target="_blank" rel="noopener noreferrer" data-k="윈터 퍼 부츠 겨울 잡화 지그재그 2만원대 40% 쿠폰"><span class="t">윈터 퍼 부츠</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 2만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/N7k3QyMbI5" target="_blank" rel="noopener noreferrer" data-k="니트장갑 머플러 세트 겨울 잡화 지그재그 1만원대 40% 쿠폰"><span class="t">니트장갑 머플러 세트</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 1만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/StlKKqlVQB" target="_blank" rel="noopener noreferrer" data-k="폴스부띠끄 CLOSES 숄더백 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">폴스부띠끄 CLOSES 숄더백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 3만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/cbD0CpZaOY" target="_blank" rel="noopener noreferrer" data-k="MAVEN 크로스백 폴스부띠끄 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">MAVEN 크로스백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 3만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/kN8JVKJFFl" target="_blank" rel="noopener noreferrer" data-k="고세 프리쇼퍼백 겨울 잡화 지그재그 3만원대 40% 쿠폰"><span class="t">고세 프리쇼퍼백</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 3만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/skzAzl6VXj" target="_blank" rel="noopener noreferrer" data-k="르까레 메탈 시계 겨울 잡화 지그재그 2만원대 40% 쿠폰"><span class="t">르까레 메탈 시계</span><span class="m">40% 쿠폰 적용가 (소진 시 변동) · 2만원대</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16494" target="_blank" rel="noopener noreferrer" data-k="퍼지스캔 겨울 기본티·가방·패딩 특가 5,610원~ 30종 최대 88% 지그재그 MY ZIP"><span class="t">퍼지스캔</span><span class="m">겨울 기본티·가방·패딩 30종 · 5,610원~ · 최대 88%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16513" target="_blank" rel="noopener noreferrer" data-k="제너럴아이디어 아우터 세일 9종 19,950원~ 무료배송 최대 86% 지그재그 MY ZIP"><span class="t">제너럴아이디어</span><span class="m">아우터 9종 · 19,950원~ · 무료배송 · 최대 86%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16264" target="_blank" rel="noopener noreferrer" data-k="판도라 주얼리 38종 최대 65% 지그재그 직잭"><span class="t">판도라</span><span class="m">주얼리 38종 · 최대 65%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16329" target="_blank" rel="noopener noreferrer" data-k="언유즈얼리 니트·가디건 13종 최대 74% 지그재그 직잭"><span class="t">언유즈얼리</span><span class="m">니트·가디건 13종 · 최대 74%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16330" target="_blank" rel="noopener noreferrer" data-k="리얼코코 아우터·니트 20종 최대 89% 지그재그 직잭"><span class="t">리얼코코</span><span class="m">아우터·니트 20종 · 최대 89%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16331" target="_blank" rel="noopener noreferrer" data-k="니어웨어 겨울 특가 20종 최대 84% 지그재그 직잭"><span class="t">니어웨어</span><span class="m">겨울 특가 20종 · 최대 84%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16332" target="_blank" rel="noopener noreferrer" data-k="디어먼트 겨울 특가 20종 최대 90% 지그재그 직잭"><span class="t">디어먼트</span><span class="m">겨울 특가 20종 · 최대 90%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16333" target="_blank" rel="noopener noreferrer" data-k="두마로 가방·잡화 20종 최대 79% 지그재그 직잭"><span class="t">두마로</span><span class="m">가방·잡화 20종 · 최대 79%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16235" target="_blank" rel="noopener noreferrer" data-k="엘르주얼리 겨울 주얼리 10종 최대 87% 지그재그 직잭"><span class="t">엘르주얼리</span><span class="m">겨울 주얼리 10종 · 최대 87%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16211" target="_blank" rel="noopener noreferrer" data-k="베이델리 겨울 특가 10종 최대 84% 지그재그 직잭"><span class="t">베이델리</span><span class="m">겨울 특가 10종 · 최대 84%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16414" target="_blank" rel="noopener noreferrer" data-k="어텀(autumn) 시즌오프 특가 7,330원~ · 겨울 아우터·니트 모음 최대 82% 지그재그 직잭"><span class="t">어텀(autumn) 시즌오프 특가</span><span class="m">7,330원~ · 겨울 아우터·니트 모음 · 최대 82%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/zip/darangssi/folders/16413" target="_blank" rel="noopener noreferrer" data-k="마리끌레르 겨울 머플러·장갑·비니 12,900원~ · 방한 잡화 특가 모음 최대 79% · 30종 지그재그 직잭"><span class="t">마리끌레르 겨울 머플러·장갑·비니</span><span class="m">12,900원~ · 방한 잡화 특가 모음 · 최대 79% · 30종</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/ig8mfWbcbj" target="_blank" rel="noopener noreferrer" data-k="에잇세컨즈 후디드 패딩 점퍼 아이보리 79,900원 쿠폰가 25,410원 68% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 후디드 패딩 · 아이보리</span><span class="m">79,900원 → 쿠폰가 25,410원 · 무료배송 · 68%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/4jtGRQOi0I" target="_blank" rel="noopener noreferrer" data-k="에잇세컨즈 후디드 패딩 점퍼 블랙 79,900원 쿠폰가 25,410원 68% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 후디드 패딩 · 블랙</span><span class="m">79,900원 → 쿠폰가 25,410원 · 무료배송 · 68%</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://s.zigzag.kr/abr/TPmTF67BSq" target="_blank" rel="noopener noreferrer" data-k="에잇세컨즈 체크 패딩 베스트 바이올렛 쿠폰가 25,410원 61% 무료배송 지그재그 8seconds"><span class="t">에잇세컨즈 체크 패딩 베스트</span><span class="m">쿠폰가 25,410원 · 무료배송 · 61%</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
 </section>
-<section id="coupang"><h2>쿠팡</h2>
-<a class="row" href="https://link.coupang.com/a/jEMBIphukm" target="_blank" rel="sponsored noopener noreferrer" data-k="베스트내추럴스 락타아제 1정당 9,000 fcc alu · 180회분 유당분해효소 · 180정 쿠팡"><span class="t">베스트내추럴스 락타아제</span><span class="m">1정당 9,000 FCC ALU · 180회분</span><span class="r">유당분해효소 · 180정</span></a>
+<section class="cat" id="special">
+<button class="cat-btn" type="button" aria-expanded="false" aria-controls="special-list"><span class="cat-name">각종특가</span><span class="chev" aria-hidden="true">›</span></button>
+<div class="cat-list" id="special-list">
+<a class="row" href="https://m.anua.kr/jih/secret-list.html?cate_no=135#none" target="_blank" rel="noopener noreferrer" data-k="아누아 패밀리세일 입장코드 ANUA2026! ~12/31"><span class="t">아누아 패밀리세일</span><span class="m">입장코드 ANUA2026! · ~12/31</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/QBvE0Jhu6nZZT3tt?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마데카크림 타임리버스제로 15ml×3+10ml 9,900원 (정가 60,000원) · 1인 2개 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 마데카크림 타임리버스제로 스킨케어"><span class="t">마데카크림 타임리버스제로 15ml×3+10ml</span><span class="m">9,900원 (정가 60,000원) · 1인 2개 · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/HwmAr76Cr7WaeAIK?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마데카크림 타이트리프팅 50ml×7 세트 266,000원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카크림 타이트리프팅 탄력크림"><span class="t">마데카크림 타이트리프팅 50ml×7 세트</span><span class="m">266,000원~ · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/m7asvQ2cdIXJJHqb?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="잇몸플러스 치약 6개+허브테라피 2개 27,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 잇몸플러스 치약 허브테라피"><span class="t">잇몸플러스 치약 6개+허브테라피 2개</span><span class="m">27,900원~ · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/4Oo16sRq6Ia2vfs0?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="굿잠 가습 촉촉 마스크 10+1 18,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 굿잠 가습 촉촉 마스크"><span class="t">굿잠 가습 촉촉 마스크 10+1</span><span class="m">18,900원~ · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/sSxa2QKyPq2jXpBO?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마데카 더마마스크 10매+겔 마스크 1매 16,000원 (최대혜택가 15,500원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카 더마마스크 겔 마스크"><span class="t">마데카 더마마스크 10매+겔 마스크 1매</span><span class="m">16,000원 (최대혜택가 15,500원) · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/AJg1nzBwt1bySzHp?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="덴트릭스 구강세정기 37,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 덴트릭스 구강세정기"><span class="t">덴트릭스 구강세정기</span><span class="m">37,900원~ · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/zqfdu966qS461uZN?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="더 마데카크림 15ml×3 외 골라담기 63,000원 (최대혜택가 62,500원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 더 마데카크림 골라담기"><span class="t">더 마데카크림 15ml×3 외 골라담기</span><span class="m">63,000원 (최대혜택가 62,500원) · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/PKMYb14utcW0yEEa?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="굿잠 호빵핫팩 (무직타이거 콜라보) 21,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 굿잠 호빵핫팩 핫팩"><span class="t">굿잠 호빵핫팩 (무직타이거 콜라보)</span><span class="m">21,900원 · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/X2hu5EQR9eO3qPxR?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마데카솔+메디패치 외 상비품 17,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 마데카솔 메디패치 상비품"><span class="t">마데카솔+메디패치 외 상비품</span><span class="m">17,900원 · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/oCvKzV9FH6F8Z2uW?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="덴트릭스 전동칫솔 2세트 외 21,400원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 덴트릭스 전동칫솔"><span class="t">덴트릭스 전동칫솔 2세트 외</span><span class="m">21,400원 · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/Lls3xjUEeo8JK6Or?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="센시안 종아리 압박밴드 17,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 센시안 종아리 압박밴드"><span class="t">센시안 종아리 압박밴드</span><span class="m">17,900원 · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/ZBS0ozn1QaHL1pFV?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마데카프라임 맥스+앰플 30ml 359,000원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카프라임 맥스 앰플"><span class="t">마데카프라임 맥스+앰플 30ml</span><span class="m">359,000원~ · ~12/28</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="row" href="https://clink.kakao.com/sp/LFooSTNYvqAGifzE?ref=SHARE_AF" target="_blank" rel="noopener noreferrer" data-k="마이크로 광채 스타톡세럼 50ml+5ml 19,900원~ (정가 32,000원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 스타톡세럼 마이크로 광채"><span class="t">마이크로 광채 스타톡세럼 50ml+5ml</span><span class="m">19,900원~ (정가 32,000원) · ~12/28 16:59</span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
 </section>
-<section id="kakao"><h2>카카오 톡딜 · 동국제약 (~12/28)</h2>
-<a class="row" href="https://clink.kakao.com/sp/QBvE0Jhu6nZZT3tt?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마데카크림 타임리버스제로 15ml×3+10ml 9,900원 (정가 60,000원) · 1인 2개 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 마데카크림 타임리버스제로 스킨케어"><span class="t">마데카크림 타임리버스제로 15ml×3+10ml</span><span class="m">9,900원 (정가 60,000원) · 1인 2개</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/HwmAr76Cr7WaeAIK?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마데카크림 타이트리프팅 50ml×7 세트 266,000원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카크림 타이트리프팅 탄력크림"><span class="t">마데카크림 타이트리프팅 50ml×7 세트</span><span class="m">266,000원~</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/m7asvQ2cdIXJJHqb?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="잇몸플러스 치약 6개+허브테라피 2개 27,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 잇몸플러스 치약 허브테라피"><span class="t">잇몸플러스 치약 6개+허브테라피 2개</span><span class="m">27,900원~</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/4Oo16sRq6Ia2vfs0?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="굿잠 가습 촉촉 마스크 10+1 18,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 굿잠 가습 촉촉 마스크"><span class="t">굿잠 가습 촉촉 마스크 10+1</span><span class="m">18,900원~</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/sSxa2QKyPq2jXpBO?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마데카 더마마스크 10매+겔 마스크 1매 16,000원 (최대혜택가 15,500원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카 더마마스크 겔 마스크"><span class="t">마데카 더마마스크 10매+겔 마스크 1매</span><span class="m">16,000원 (최대혜택가 15,500원)</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/AJg1nzBwt1bySzHp?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="덴트릭스 구강세정기 37,900원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 덴트릭스 구강세정기"><span class="t">덴트릭스 구강세정기</span><span class="m">37,900원~</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/zqfdu966qS461uZN?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="더 마데카크림 15ml×3 외 골라담기 63,000원 (최대혜택가 62,500원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 더 마데카크림 골라담기"><span class="t">더 마데카크림 15ml×3 외 골라담기</span><span class="m">63,000원 (최대혜택가 62,500원)</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/PKMYb14utcW0yEEa?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="굿잠 호빵핫팩 (무직타이거 콜라보) 21,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 굿잠 호빵핫팩 핫팩"><span class="t">굿잠 호빵핫팩 (무직타이거 콜라보)</span><span class="m">21,900원</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/X2hu5EQR9eO3qPxR?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마데카솔+메디패치 외 상비품 17,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 마데카솔 메디패치 상비품"><span class="t">마데카솔+메디패치 외 상비품</span><span class="m">17,900원</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/oCvKzV9FH6F8Z2uW?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="덴트릭스 전동칫솔 2세트 외 21,400원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 덴트릭스 전동칫솔"><span class="t">덴트릭스 전동칫솔 2세트 외</span><span class="m">21,400원</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/Lls3xjUEeo8JK6Or?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="센시안 종아리 압박밴드 17,900원 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 센시안 종아리 압박밴드"><span class="t">센시안 종아리 압박밴드</span><span class="m">17,900원</span><span class="r">~12/28 16:59</span></a>
-<a class="row" href="https://clink.kakao.com/sp/ZBS0ozn1QaHL1pFV?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마데카프라임 맥스+앰플 30ml 359,000원~ 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 마데카프라임 맥스 앰플"><span class="t">마데카프라임 맥스+앰플 30ml</span><span class="m">359,000원~</span><span class="r">~12/28</span></a>
-<a class="row" href="https://clink.kakao.com/sp/LFooSTNYvqAGifzE?ref=SHARE_AF" target="_blank" rel="sponsored noopener noreferrer" data-k="마이크로 광채 스타톡세럼 50ml+5ml 19,900원~ (정가 32,000원) 동국제약 초톡딜 톡딜 카카오톡 쇼핑 추천 리워드 ~12/28 16:59 스타톡세럼 마이크로 광채"><span class="t">마이크로 광채 스타톡세럼 50ml+5ml</span><span class="m">19,900원~ (정가 32,000원)</span><span class="r">~12/28 16:59</span></a>
-</section>
-<p class="none" id="none">찾는 항목이 없어요.</p>
+<p class="none" id="none">검색 결과가 없어요.<br>다른 상품명이나 브랜드로 검색해 보세요.</p>
 </main>
-<footer>UPDATED 2026.12.28</footer>
+<footer>UPDATED 2026.12.29 · @daram_jupjup</footer>
 </div>
 <script>
 const q=document.getElementById('q');
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
-document.querySelectorAll('section').forEach(s=>{if(v&&s.id==='picks'){s.hidden=true;return}let c=0;s.querySelectorAll('.row').forEach(r=>{const h=v&&!r.dataset.k.toLowerCase().includes(v);r.hidden=h;if(!h)c++});s.hidden=!c;n+=c});
-document.getElementById('none').style.display=n?'none':'block'});
+const cats=[].slice.call(document.querySelectorAll('.cat'));
+const none=document.getElementById('none');
+let savedOpen=null;
+
+function setOpen(cat,open){
+  cat.classList.toggle('open',open);
+  cat.querySelector('.cat-btn').setAttribute('aria-expanded',open?'true':'false');
+}
+
+/* build searchable text once: data-k + category name + title + meta */
+cats.forEach(function(cat){
+  const name=cat.querySelector('.cat-name').textContent.trim().toLowerCase();
+  cat.querySelectorAll('.row').forEach(function(r){
+    r.dataset.s=(r.dataset.k+' '+name+' '+r.querySelector('.t').textContent+' '+r.querySelector('.m').textContent).toLowerCase();
+  });
+  cat.querySelector('.cat-btn').addEventListener('click',function(){
+    setOpen(cat,!cat.classList.contains('open'));
+  });
+});
+
+function applyFilter(){
+  const v=q.value.trim().toLowerCase();
+  if(!v){
+    cats.forEach(function(cat){
+      cat.hidden=false;
+      cat.querySelectorAll('.row').forEach(function(r){r.hidden=false});
+      setOpen(cat,savedOpen?savedOpen.indexOf(cat.id)!==-1:false);
+    });
+    savedOpen=null;
+    none.style.display='none';
+    return;
+  }
+  if(savedOpen===null){savedOpen=cats.filter(function(c){return c.classList.contains('open')}).map(function(c){return c.id});}
+  let total=0;
+  cats.forEach(function(cat){
+    let count=0;
+    cat.querySelectorAll('.row').forEach(function(r){
+      const hit=r.dataset.s.indexOf(v)!==-1;
+      r.hidden=!hit;
+      if(hit)count++;
+    });
+    cat.hidden=count===0;
+    setOpen(cat,count>0);
+    total+=count;
+  });
+  none.style.display=total?'none':'block';
+}
+
+q.addEventListener('input',applyFilter);
 </script>
 </body>
 </html>
